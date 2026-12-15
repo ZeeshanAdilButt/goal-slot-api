@@ -21,10 +21,23 @@ export class WhiteboardsService {
     private emailService: EmailService,
   ) {}
 
+  // List view: metadata only. The scene `content` can be megabytes, and the
+  // client reads it from the detail endpoint (findOneAccessible) instead.
   async findAll(userId: string) {
     return this.prisma.whiteboard.findMany({
       where: { userId, deletedAt: null },
       orderBy: [{ createdAt: 'desc' }],
+      select: {
+        id: true,
+        title: true,
+        icon: true,
+        color: true,
+        isFavorite: true,
+        publicShareToken: true,
+        userId: true,
+        createdAt: true,
+        updatedAt: true,
+      },
     });
   }
 
